@@ -19,6 +19,7 @@ body {
     text-align: center;
     width: 100%;
     max-width: 400px;
+    padding: 10px;
 }
 
 h1 {
@@ -30,7 +31,7 @@ h1 {
 .screen {
     position: relative;
     width: 100%;
-    height: 500px;
+    height: 520px;
     background: radial-gradient(circle, #38152e 0%, #11040f 100%);
     border-radius: 12px;
     overflow: hidden;
@@ -38,22 +39,58 @@ h1 {
     border: 1px solid #33152c;
 }
 
+/* Foto di belakang kue */
+.photo-background {
+    position: absolute;
+    width: 240px;
+    height: 320px;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.35));
+    animation: fadeInPhoto 2.5s forwards;
+}
+
+.photo-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes fadeInPhoto {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.95);
+    }
+    to {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Penampung partikel hati */
 #heart-container {
     position: absolute;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
 }
 
 .animation-wrapper {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     height: 100%;
+    padding: 35px 0 25px;
 }
 
 .glow-text {
@@ -64,7 +101,6 @@ h1 {
     text-shadow: 0 0 10px #ff793f, 0 0 20px #ffda79, 0 0 30px #ff5252;
     transform: scale(0.5);
     opacity: 0;
-    margin-bottom: 15px;
 }
 
 .sub-text {
@@ -74,6 +110,8 @@ h1 {
 }
 
 #cake {
+    position: relative;
+    z-index: 3;
     opacity: 0;
 }
 
@@ -101,7 +139,7 @@ h1 {
     100% { transform: scale(1.1); opacity: 1; }
 }
 
-/* Gaya partikel hati SVG yang lebih besar */
+/* Gaya partikel hati SVG yang besar */
 .heart {
     position: absolute;
     top: -60px;
@@ -123,7 +161,7 @@ h1 {
         opacity: 0.85;
     }
     100% {
-        transform: translateY(580px) scale(1.1) rotate(25deg);
+        transform: translateY(600px) scale(1.1) rotate(25deg);
         opacity: 0;
     }
 }
@@ -131,9 +169,10 @@ h1 {
 .balloon {
     position: absolute;
     font-size: 2.5rem;
-    bottom: 80px;
+    bottom: 70px;
     opacity: 0;
+    z-index: 3;
 }
 
-.balloon.left { left: 30px; }
-.balloon.right { right: 30px; }
+.balloon.left { left: 25px; }
+.balloon.right { right: 25px; }
