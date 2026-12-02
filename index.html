@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Birthday Surprise</h1>
+        
+        <div class="screen">
+            <!-- Tempat jatuhnya partikel hati -->
+            <div id="heart-container"></div>
+
+            <!-- Bagian utama: Teks, Kue, dan Balon -->
+            <div class="animation-wrapper">
+                <h2 id="happy-birthday" class="glow-text">
+                    Happy Birthday<br>
+                    <span class="sub-text">sayangku Nur Khairun Nisaa</span>
+                </h2>
+                
+                <!-- Kue Ulang Tahun -->
+                <svg id="cake" viewBox="0 0 200 200" width="200" height="200">
+                    <ellipse cx="100" cy="160" rx="70" ry="15" fill="#f07294" />
+                    <ellipse cx="100" cy="155" rx="65" ry="12" fill="#d0496e" />
+                    <rect x="45" y="100" width="110" height="45" rx="10" fill="#fbc3cc" />
+                    <line x1="80" y1="85" x2="80" y2="100" stroke="#f0efb6" stroke-width="4" />
+                    <line x1="100" y1="80" x2="100" y2="100" stroke="#f0efb6" stroke-width="4" />
+                    <line x1="120" y1="85" x2="120" y2="100" stroke="#f0efb6" stroke-width="4" />
+                    <circle class="fire" cx="80" cy="78" r="4" fill="#ffd000" />
+                    <circle class="fire" cx="100" cy="72" r="5" fill="#ff7700" />
+                    <circle class="fire" cx="120" cy="78" r="4" fill="#ffd000" />
+                </svg>
+
+                <!-- Balon Kiri & Kanan -->
+                <div class="balloon left">🎈</div>
+                <div class="balloon right">🎈</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
