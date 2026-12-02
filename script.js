@@ -1,17 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
     const heartContainer = document.getElementById("heart-container");
 
-    // Palet warna pink lembut
+    // Palet warna pink lembut seperti pada gambar
     const heartColors = ["#ff85a2", "#ff5c8a", "#ffa6c1", "#ff7096", "#f7a1c4"];
 
     function createHeart() {
         const heart = document.createElement("div");
         heart.classList.add("heart");
 
-        // Ukuran hati besar secara acak (32px - 60px)
+        // Ukuran hati lebih besar secara acak (32px - 60px)
         const size = Math.random() * 28 + 32;
         const color = heartColors[Math.floor(Math.random() * heartColors.length)];
 
+        // Menggunakan SVG agar bentuk hati halus dan besar
         heart.innerHTML = `
             <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
@@ -21,8 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
             </svg>
         `;
 
+        // Posisi horizontal & kecepatan jatuh acak
         heart.style.left = Math.random() * 90 + "%";
-        const duration = Math.random() * 3 + 3.5;
+        const duration = Math.random() * 3 + 3.5; // 3.5 s/d 6.5 detik
         heart.style.animationDuration = duration + "s";
 
         heartContainer.appendChild(heart);
@@ -32,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }, duration * 1000);
     }
 
+    // Memunculkan hati secara berkala
     setInterval(createHeart, 220);
 
     // Animasi teks "Happy Birthday sayangkuuu"
